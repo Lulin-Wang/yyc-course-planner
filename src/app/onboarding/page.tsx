@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, Check, School, Sparkles } from 'lucide-react
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { PROGRAMS } from '@/data/programs';
+import { getSchool, SCHOOLS } from '@/data/schools';
 import { TEMPLATES } from '@/data/templates';
 import { useT } from '@/i18n';
 import type { Board, Grade, PlanTemplate, ProgramTrack } from '@/lib/types';
@@ -17,6 +18,7 @@ export default function OnboardingPage() {
   const planCount = usePlansStore((s) => s.plans.length);
 
   const [board, setBoard] = useState<Board>('CBE');
+  const [schoolId, setSchoolId] = useState<string>('');
   const [startGrade, setStartGrade] = useState<Grade>(10);
   const [gradYear, setGradYear] = useState<number>(2029);
   const [program, setProgram] = useState<ProgramTrack>('REGULAR');
@@ -64,6 +66,7 @@ export default function OnboardingPage() {
     const created = createPlanFromTemplate({
       name: planName,
       board,
+      schoolId: schoolId || undefined,
       startGrade,
       gradYear,
       program,
@@ -101,7 +104,13 @@ export default function OnboardingPage() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setBoard(item.id)}
+                onClick={() => {
+                  setBoard(item.id);
+                  const cur = getSchool(schoolId);
+                  if (cur && cur.board !== item.id) {
+                    setSchoolId('');
+                  }
+                }}
                 className={clsx(
                   'rounded-lg border p-4 text-left transition-all cursor-pointer',
                   board === item.id
@@ -124,6 +133,53 @@ export default function OnboardingPage() {
                 </p>
               </button>
             ))}
+          </div>
+
+          {/* Optional school selector */}
+          <div className="mt-5 pt-4 border-t border-slate-100">
+            <label
+              htmlFor="schoolSelect"
+              className="block text-xs font-semibold text-slate-700 mb-2"
+            >
+              {t.onboarding.stepSchool}
+            </label>
+            <select
+              id="schoolSelect"
+              value={schoolId}
+              onChange={(e) => setSchoolId(e.target.value)}
+              className="w-full max-w-lg rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-[#C8102E] focus:outline-none"
+            >
+              <option value="">{t.onboarding.genericSchool}</option>
+              {SCHOOLS.filter((s) => s.board === board).map((s) => (
+                <option key={s.id} value={s.id}>
+                  {locale === 'zh' ? `${s.nameZh} · ${s.nameEn}` : s.nameEn}
+                  {s.area ? ` (${s.area})` : ''}
+                </option>
+              ))}
+            </select>
+            <p className="mt-1.5 text-xs text-slate-500">{t.onboarding.schoolHint}</p>
+
+            {(() => {
+              const selectedSchool = getSchool(schoolId);
+              if (!selectedSchool) return null;
+              return (
+                <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                  {selectedSchool.programs.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[#C8102E]/20 bg-[#FDF2F4] px-2.5 py-0.5 text-[11px] font-semibold text-[#C8102E]"
+                    >
+                      {t.schools.programTags[tag]}
+                    </span>
+                  ))}
+                  <span className="text-[11px] text-slate-500 ml-1">
+                    {selectedSchool.offeringsStatus === 'partial'
+                      ? t.schools.statusPartial
+                      : t.schools.statusCoreOnly}
+                  </span>
+                </div>
+              );
+            })()}
           </div>
         </section>
 

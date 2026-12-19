@@ -1,13 +1,26 @@
 import { COURSE_MAP } from '@/data/courses';
 import { PROGRAM_MAP } from '@/data/programs';
 import { pickRulesetForGradYear } from '@/data/rulesets';
-import type { Course, PlanAnalysis, PostSecProgram, StudentPlan } from '@/lib/types';
+import { SCHOOL_MAP } from '@/data/schools';
+import type {
+  Course,
+  PlanAnalysis,
+  PostSecProgram,
+  School,
+  StudentPlan,
+} from '@/lib/types';
 import { evaluateGraduation } from './graduation';
 import { evaluateLoad } from './load';
 import { matchProgram } from './matcher';
+import { checkSchoolOfferings } from './offerings';
 import { checkPrereqs } from './prereq';
 
 export { checkPrereqs, isCourseEligibleAt } from './prereq';
+export {
+  checkSchoolOfferings,
+  getOfferingConfidence,
+  isOfferedAtSchool,
+} from './offerings';
 export { evaluateGraduation } from './graduation';
 export { evaluateLoad } from './load';
 export { matchProgram } from './matcher';
@@ -17,8 +30,10 @@ export function analyzePlan(
   plan: StudentPlan,
   courseMap: Record<string, Course> = COURSE_MAP,
   programMap: Record<string, PostSecProgram> = PROGRAM_MAP,
+  schoolMap: Record<string, School> = SCHOOL_MAP,
 ): PlanAnalysis {
   const prereqIssues = checkPrereqs(plan, courseMap);
+  const offeringIssues = checkSchoolOfferings(plan, schoolMap, courseMap);
   const ruleset = pickRulesetForGradYear(plan.gradYear);
   const graduation = evaluateGraduation(plan, ruleset, courseMap);
   const load = evaluateLoad(plan, courseMap);
@@ -31,8 +46,9 @@ export function analyzePlan(
 
   return {
     prereqIssues,
+    offeringIssues,
     loadIssues,
-    allIssues: [...prereqIssues, ...loadIssues],
+    allIssues: [...prereqIssues, ...offeringIssues, ...loadIssues],
     graduation,
     load,
     matches,

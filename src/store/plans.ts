@@ -32,6 +32,7 @@ interface PlansState {
   createPlanFromTemplate: (opts: {
     name?: string;
     board: Board;
+    schoolId?: string;
     startGrade: Grade;
     gradYear: number;
     program: ProgramTrack;
@@ -45,7 +46,9 @@ interface PlansState {
   setActivePlan: (planId: string) => void;
   updatePlanMeta: (
     planId: string,
-    patch: Partial<Pick<StudentPlan, 'board' | 'gradYear' | 'startGrade' | 'program'>>,
+    patch: Partial<
+      Pick<StudentPlan, 'board' | 'schoolId' | 'gradYear' | 'startGrade' | 'program'>
+    >,
   ) => void;
 
   addItem: (planId: string, courseCode: string, grade: Grade, term: Term) => void;
@@ -88,6 +91,7 @@ export const usePlansStore = create<PlansState>()(
           id: makeId('plan'),
           name: opts.name?.trim() || defaultName,
           board: opts.board,
+          schoolId: opts.schoolId || undefined,
           startGrade: opts.startGrade,
           gradYear: opts.gradYear,
           program: opts.program,

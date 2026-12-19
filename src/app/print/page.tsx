@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useMemo } from 'react';
 import { useClientReady } from '@/components/useClientReady';
 import { getCourse } from '@/data/courses';
+import { getSchool } from '@/data/schools';
 import { useT } from '@/i18n';
 import { analyzePlan, GRADES, TERMS } from '@/lib/engine';
 import { useActivePlan } from '@/store/plans';
@@ -84,6 +85,16 @@ export default function PrintPage() {
           <span>
             <strong>{t.print.metaBoard}:</strong> {activePlan.board}
           </span>
+          {(() => {
+            const sch = getSchool(activePlan.schoolId);
+            if (!sch) return null;
+            return (
+              <span>
+                <strong>{t.print.metaSchool}:</strong>{' '}
+                {locale === 'zh' ? sch.nameZh : sch.nameEn}
+              </span>
+            );
+          })()}
           <span>
             <strong>{t.print.metaGradYear}:</strong> {activePlan.gradYear}
           </span>

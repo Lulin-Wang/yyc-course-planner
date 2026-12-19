@@ -52,10 +52,45 @@ export interface PlanItem {
   completed?: boolean;
 }
 
+export type OfferingConfidence = 'official' | 'core-assumed';
+
+export type SchoolProgramTag =
+  | 'IB'
+  | 'AP'
+  | 'FI'
+  | 'SPANISH_BILINGUAL'
+  | 'SPORTS'
+  | 'ARTS'
+  | 'OTHER';
+
+export interface SchoolOffering {
+  courseCode: string;
+  confidence: OfferingConfidence;
+  noteZh?: string;
+  noteEn?: string;
+}
+
+export interface School {
+  id: string;
+  board: Board;
+  nameEn: string;
+  nameZh: string;
+  area?: string;
+  programs: SchoolProgramTag[];
+  programNotesZh?: string;
+  programNotesEn?: string;
+  offeringsStatus: 'partial' | 'core-only';
+  offerings: SchoolOffering[];
+  sourceUrls: string[];
+  lastVerified: string;
+  needsVerification: true;
+}
+
 export interface StudentPlan {
   id: string;
   name: string;
   board: Board;
+  schoolId?: string;
   gradYear: number;
   startGrade: Grade;
   program: ProgramTrack;
@@ -147,6 +182,7 @@ export type IssueCategory =
   | 'DUPLICATE'
   | 'MUTUAL_STREAM'
   | 'BOARD_MISMATCH'
+  | 'NOT_OFFERED_AT_SCHOOL'
   | 'OVERLOAD'
   | 'DIPLOMA_LOAD'
   | 'WORKLOAD'
@@ -232,6 +268,7 @@ export interface ProgramMatchResult {
 
 export interface PlanAnalysis {
   prereqIssues: Issue[];
+  offeringIssues: Issue[];
   loadIssues: Issue[];
   allIssues: Issue[];
   graduation: GraduationResult;

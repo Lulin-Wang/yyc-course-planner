@@ -30,6 +30,7 @@ import { CourseInfoModal, ItemModal } from '@/components/planner/CourseModal';
 import { InspectorPanel, type InspectorTab } from '@/components/planner/InspectorPanel';
 import { useClientReady } from '@/components/useClientReady';
 import { getCourse } from '@/data/courses';
+import { SCHOOLS } from '@/data/schools';
 import { useT } from '@/i18n';
 import { analyzePlan, GRADES, TERMS } from '@/lib/engine';
 import type { Course, Grade, Issue, PlanItem, Term, TermLoad } from '@/lib/types';
@@ -132,6 +133,7 @@ export default function PlannerPage() {
   const duplicatePlan = usePlansStore((s) => s.duplicatePlan);
   const renamePlan = usePlansStore((s) => s.renamePlan);
   const deletePlan = usePlansStore((s) => s.deletePlan);
+  const updatePlanMeta = usePlansStore((s) => s.updatePlanMeta);
   const addItem = usePlansStore((s) => s.addItem);
   const moveItem = usePlansStore((s) => s.moveItem);
   const removeItem = usePlansStore((s) => s.removeItem);
@@ -273,6 +275,26 @@ export default function PlannerPage() {
                 {plans.map((p) => (
                   <option key={p.id} value={p.id}>
                     {p.name} ({p.board})
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={activePlan.schoolId ?? ''}
+                onChange={(e) =>
+                  updatePlanMeta(activePlan.id, {
+                    schoolId: e.target.value || undefined,
+                  })
+                }
+                aria-label={t.planner.schoolLabel}
+                className="max-w-[200px] rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs font-medium text-slate-800 focus:border-[#C8102E] focus:outline-none"
+              >
+                <option value="">
+                  {t.planner.schoolLabel}: {t.planner.genericSchoolShort}
+                </option>
+                {SCHOOLS.filter((s) => s.board === activePlan.board).map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {locale === 'zh' ? s.nameZh : s.nameEn}
                   </option>
                 ))}
               </select>

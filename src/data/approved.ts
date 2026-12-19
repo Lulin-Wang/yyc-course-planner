@@ -21,12 +21,16 @@ export const APPROVED_ACADEMIC_COURSES: string[] = [
   'FR-30-3Y',
   'SP-30-3Y',
   'ZH-30-3Y',
+  'DE-30-3Y',
+  'JP-30-3Y',
+  'IT-30-3Y',
 ];
 
 export const APPROVED_OPTIONS: string[] = [
   'ART-30',
   'DRAMA-30',
   'MUSIC-30',
+  'DANCE-35',
   'PE-30',
   'CS-30',
   'FIN-30',

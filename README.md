@@ -19,6 +19,7 @@
     - **目标专业匹配**：基于精确回溯匹配的 5 槽位评估（避免同一门课重复占槽），支持预估均分计算与「一键补齐缺失先修链」。
     - **负荷分布**：各学期压力分与省考数量可视化。
 - **专业库（`/programs`）**：浏览全部 15 个大学/学院专业槽位要求、官方来源链接及核实状态。
+- **热门高中开课清单（`/schools`）**：首批收录 10 所 Calgary 热门高中（CBE 7 所 + CCSD 3 所）的官方项目标签、已核实选修清单与来源链接。选定学校后，排课画板支持「只看本校开设」筛选，并对本校未列出的线下选修给出黄色提醒（暑校 / 网课学期自动豁免）。
 - **双方案对比（`/compare`）**：最多保存 5 套方案，可任选两套并排对比毕业状态、总学分与专业匹配矩阵。
 - **打印 / 导出 PDF（`/print`）**：专为打印优化的汇总页，自动根据当前方案问题生成「可以问学校 Counselor 的问题清单」，点击即可调用浏览器打印或另存为 PDF。
 
@@ -53,6 +54,7 @@ src/
 │   ├── courses.ts      # Alberta 高中核心与通用选修课库（含先修 AST、省考标记、负荷权重、中文家长提示）
 │   ├── approved.ts     # 30-level Approved Academic Courses / Approved Options 集合
 │   ├── rulesets.ts     # AB-DIPLOMA-CURRENT 与 AB-DIPLOMA-2028（草案占位）毕业规则集
+│   ├── schools.ts      # 10 所 Calgary 热门高中实际开课清单与官方溯源链接
 │   ├── programs.ts     # 15 个大学/学院目标专业槽位定义与官方溯源链接
 │   └── templates.ts    # 理工 / 商科 / 文科 / 空白 4 套起步模板（均已通过 CBE & CCSD 测试）
 ├── lib/
@@ -60,6 +62,7 @@ src/
 │   └── engine/         # 纯 TypeScript 确定性规则引擎（零 React 依赖）
 │       ├── order.ts        # 学期时序权重
 │       ├── prereq.ts       # 先修链、共修、重复、互斥分流与学区不符校验
+│       ├── offerings.ts    # 本校开课清单提醒（S1/S2 warning，Summer/Online 豁免）
 │       ├── graduation.ts   # 100 学分毕业规则与 CCSD 宗教课叠加（防重复计分）
 │       ├── load.ts         # 学期 Block、暑校、省考数量与压力分预警
 │       ├── matcher.ts      # 精确回溯槽位匹配 + 预估均分 + 先修链补课建议
@@ -100,6 +103,23 @@ src/
 ### 毕业规则集
 - `AB-DIPLOMA-CURRENT` / `AB-DIPLOMA-2028`：[Alberta High School Graduation Requirements](https://www.alberta.ca/high-school-graduation-requirements)
 - CCSD 宗教课程要求：[Calgary Catholic School District (CCSD)](https://www.cssd.ab.ca/)
+
+### Calgary 热门高中开课清单（共 10 所，`lastVerified: 2026-12`）
+
+| 学校 | 学区 | 状态 | 官方来源 URL | 调研访问备注 / 不可用 URL |
+| :--- | :--- | :--- | :--- | :--- |
+| Western Canada HS | CBE | `partial` | `westerncanada.cbe.ab.ca` / `/international-baccalaureate` | 2026-27 选课指南 PDF 可读；`/ib` 返回 404（正确为 `/international-baccalaureate`）；`school.cbe.ab.ca` 不可解析 |
+| Sir Winston Churchill HS | CBE | `partial` | `sirwinstonchurchill.cbe.ab.ca` / `/international-baccalaureate` | 2026-27 69 页 Course Planning Guide PDF 可读；德语/拉丁语仅见于 2021 旧册 |
+| Henry Wise Wood HS | CBE | `partial` | `henrywisewood.cbe.ab.ca` / `/ib` / `/gate` | 2026-27 选课单 PDF 可读；未见独立多页选修手册 |
+| Ernest Manning HS | CBE | `partial` | `ernestmanning.cbe.ab.ca/{advanced-placement,cts,languages}` | AP/CTS/语言各页及 Open House PDF 可读；`/registration` 返回 202（WAF），改用 `/register` |
+| William Aberhart HS | CBE | `partial` | `wahs.cbe.ab.ca/{advanced-placement,cts,languages}` | 明确未开设 Foods/Legal/Finance/中文；`/registration` 返回 202（WAF），改用 `/register` |
+| Crescent Heights HS | CBE | `partial` | `crescentheights.cbe.ab.ca/` / `/languages` | 2027-28 AP & Complementary Course Guide PDF 可读；`/registration` 返回 202 |
+| Lord Beaverbrook HS | CBE | `partial` | `lordbeaverbrook.cbe.ab.ca/` / `/advanced-placement` | 2026-27 Elective & AP PDF 可读；`/registration` 返回 202 |
+| St. Francis HS | CCSD | `partial` | `sites.google.com/learn.cssd.ab.ca/saint-francis-steam/home`、`stfrancis.cssd.ab.ca` | `stfrancis.cssd.ab.ca` 主站及子页返回 HTTP 403（CloudFront 拦截，未绕过）；STEAM/CS/Design 源自 Google Site，其余源自搜索索引 |
+| Notre Dame HS | CCSD | `partial` | `sites.google.com/learn.cssd.ab.ca/notredameregistration/home`、`notredame.cssd.ab.ca` | 2026-27 完整目录与选课单 PDF 来自官方 Google Site；`notredame.cssd.ab.ca` 返回 HTTP 403 |
+| St. Mary's HS | CCSD | `partial` | `stmarys.cssd.ab.ca` | `stmarys.cssd.ab.ca` 主站及子页返回 HTTP 403（CloudFront 拦截，未绕过）；数据依据官方搜索索引整理，选修层级请向校方核实 |
+
+> 注：以上 `official` 选修课程仅收录官方来源出现过的项目；核心课标记为 `core-assumed`。每所学校 `needsVerification` 均为 `true`。
 
 ### 大学与学院专业（共 15 个）
 1. **University of Calgary — Schulich School of Engineering (`ucalgary-eng`)**  

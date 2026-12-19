@@ -6,9 +6,10 @@ import clsx from 'clsx';
 import { Check, GripVertical, Info, Lock, Plus, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { COURSES } from '@/data/courses';
+import { getSchool } from '@/data/schools';
 import { useT } from '@/i18n';
-import { isCourseEligibleAt } from '@/lib/engine';
-import type { Course, Grade, StudentPlan, SubjectArea, Term } from '@/lib/types';
+import { isCourseEligibleAt, isOfferedAtSchool } from '@/lib/engine';
+import type { Course, Grade, School, StudentPlan, SubjectArea, Term } from '@/lib/types';
 
 const AREA_FILTERS: Array<'ALL' | SubjectArea> = [
   'ALL',
@@ -28,6 +29,7 @@ const AREA_FILTERS: Array<'ALL' | SubjectArea> = [
 function CatalogItem({
   course,
   plan,
+  school,
   inPlan,
   quickTarget,
   onQuickAdd,
@@ -35,6 +37,7 @@ function CatalogItem({
 }: {
   course: Course;
   plan: StudentPlan;
+  school: School | undefined;
   inPlan: boolean;
   quickTarget: { grade: Grade; term: Term };
   onQuickAdd: (code: string) => void;
@@ -42,6 +45,7 @@ function CatalogItem({
 }) {
   const { t, locale } = useT();
   const boardBlocked = Boolean(course.boards && !course.boards.includes(plan.board));
+  const notListed = Boolean(school && !boardBlocked && !isOfferedAtSchool(course.code, school));
   const eligibility = isCourseEligibleAt(course, plan, quickTarget.grade, quickTarget.term);
   const dimmed = boardBlocked || !eligibility.eligible;
 
@@ -108,6 +112,11 @@ function CatalogItem({
               {t.planner.boardOnlyLabel}: {course.boards?.join('/')}
             </div>
           )}
+          {notListed && (
+            <span className="mt-0.5 inline-block rounded bg-slate-100 px-1.5 py-px text-[9px] font-medium text-slate-500">
+              {t.planner.notListedAtSchool}
+            </span>
+          )}
         </div>
 
         <div className="flex items-center gap-0.5 shrink-0">
@@ -147,8 +156,11 @@ export function CatalogSidebar({
   const { t } = useT();
   const [query, setQuery] = useState('');
   const [area, setArea] = useState<'ALL' | SubjectArea>('ALL');
+  const [onlySchool, setOnlySchool] = useState(true);
   const [quickGrade, setQuickGrade] = useState<Grade>(11);
   const [quickTerm, setQuickTerm] = useState<Term>('S1');
+
+  const school = getSchool(plan.schoolId);
 
   const plannedCodes = useMemo(
     () => new Set(plan.items.map((i) => i.courseCode)),
@@ -159,6 +171,7 @@ export function CatalogSidebar({
     const q = query.trim().toLowerCase();
     return COURSES.filter((c) => {
       if (area !== 'ALL' && c.area !== area) return false;
+      if (school && onlySchool && !isOfferedAtSchool(c.code, school)) return false;
       if (!q) return true;
       return (
         c.code.toLowerCase().includes(q) ||
@@ -166,7 +179,7 @@ export function CatalogSidebar({
         c.nameZh.toLowerCase().includes(q)
       );
     });
-  }, [query, area]);
+  }, [query, area, school, onlySchool]);
 
   return (
     <aside className="flex h-full flex-col border-r border-slate-200 bg-white">
@@ -230,6 +243,18 @@ export function CatalogSidebar({
             </button>
           ))}
         </div>
+
+        {school && (
+          <label className="flex items-center gap-1.5 text-[11px] font-medium text-slate-700 cursor-pointer pt-0.5">
+            <input
+              type="checkbox"
+              checked={onlySchool}
+              onChange={(e) => setOnlySchool(e.target.checked)}
+              className="rounded border-slate-300 accent-[#C8102E]"
+            />
+            <span>{t.planner.onlySchoolOfferings}</span>
+          </label>
+        )}
       </div>
 
       <div className="flex-1 overflow-y-auto p-2.5 space-y-1.5">
@@ -238,6 +263,7 @@ export function CatalogSidebar({
             key={course.code}
             course={course}
             plan={plan}
+            school={school}
             inPlan={plannedCodes.has(course.code)}
             quickTarget={{ grade: quickGrade, term: quickTerm }}
             onQuickAdd={(code) => onAddCourse(code, quickGrade, quickTerm)}

@@ -13,6 +13,7 @@ export function AppHeader() {
   const links = [
     { href: '/', label: t.nav.home },
     { href: '/planner', label: t.nav.planner },
+    { href: '/schools', label: t.nav.schools },
     { href: '/programs', label: t.nav.programs },
     { href: '/compare', label: t.nav.compare },
   ];
