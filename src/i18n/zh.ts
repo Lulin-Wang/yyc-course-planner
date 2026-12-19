@@ -158,7 +158,7 @@ export const zh = {
   },
   schools: {
     title: 'Calgary 热门高中开课清单',
-    subtitle: '首批收录 10 所代表性高中（CBE 7 所 + CCSD 3 所）的官方项目与已核实选修课程。数据来源于各校官网与选课指南 PDF，具体开课以当年课表为准。',
+    subtitle: '首批收录 11 所代表性高中（CBE 8 所 + CCSD 3 所）的官方项目与已核实选修课程。数据来源于各校官网与选课指南 PDF，具体开课以当年课表为准。',
     allBoards: '全部学区',
     statusPartial: '已录官方选修清单',
     statusCoreOnly: '仅确认核心课',

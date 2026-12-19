@@ -86,8 +86,8 @@ describe('School Offerings Engine & Data Integrity', () => {
     ).toBe(true);
   });
 
-  it('5. validates integrity across all 10 schools', () => {
-    expect(SCHOOLS).toHaveLength(10);
+  it('5. validates integrity across all 11 schools', () => {
+    expect(SCHOOLS).toHaveLength(11);
     const ids = new Set<string>();
     for (const school of SCHOOLS) {
       expect(ids.has(school.id), `duplicate id ${school.id}`).toBe(false);

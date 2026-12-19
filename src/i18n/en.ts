@@ -160,7 +160,7 @@ export const en: Messages = {
   },
   schools: {
     title: 'Calgary High School Offerings',
-    subtitle: 'First batch of 10 popular Calgary high schools (7 CBE + 3 CCSD) compiled from official school websites and course guide PDFs. Confirm current-year timetables with each school.',
+    subtitle: 'First batch of 11 popular Calgary high schools (8 CBE + 3 CCSD) compiled from official school websites and course guide PDFs. Confirm current-year timetables with each school.',
     allBoards: 'All Boards',
     statusPartial: 'Partial Official List',
     statusCoreOnly: 'Core Confirmed Only',
