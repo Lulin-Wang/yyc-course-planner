@@ -139,7 +139,7 @@ export function ItemModal({
         <div className="grid grid-cols-2 gap-3 pt-1">
           <div>
             <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-              {t.planner.moveCourse} (Grade)
+              {t.planner.moveCourse} ({locale === 'zh' ? '年级' : 'Grade'})
             </label>
             <select
               value={grade}
@@ -155,7 +155,7 @@ export function ItemModal({
           </div>
           <div>
             <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-              Term
+              {locale === 'zh' ? '学期' : 'Term'}
             </label>
             <select
               value={term}
@@ -182,7 +182,7 @@ export function ItemModal({
               max={100}
               value={markStr}
               onChange={(e) => setMarkStr(e.target.value)}
-              placeholder="e.g. 88"
+              placeholder={locale === 'zh' ? '例如 88' : 'e.g. 88'}
               className="w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs"
             />
           </div>
@@ -216,14 +216,14 @@ export function ItemModal({
               onClick={onClose}
               className="rounded-md border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer"
             >
-              Cancel
+              {locale === 'zh' ? '取消' : 'Cancel'}
             </button>
             <button
               type="button"
               onClick={handleSave}
               className="rounded-md bg-[#C8102E] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#A00D25] cursor-pointer"
             >
-              OK
+              {locale === 'zh' ? '确定' : 'OK'}
             </button>
           </div>
         </div>

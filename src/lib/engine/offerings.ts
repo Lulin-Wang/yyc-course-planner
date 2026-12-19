@@ -52,6 +52,20 @@ export function checkSchoolOfferings(
     return issues;
   }
 
+  // Check special program track (IB / AP / FI) against school's supported programs
+  if (
+    (plan.program === 'IB' || plan.program === 'AP' || plan.program === 'FI') &&
+    !school.programs.includes(plan.program)
+  ) {
+    issues.push({
+      id: `school-program-${school.id}-${plan.program}`,
+      severity: 'warning',
+      category: 'NOT_OFFERED_AT_SCHOOL',
+      messageZh: `所选学校「${school.nameZh}」官方未开设 ${plan.program} 项目，请考虑改选 Regular / 本校开设项目，或在学校库中选择提供 ${plan.program} 的高中。`,
+      messageEn: `${school.nameEn} does not offer the ${plan.program} program. Consider switching to Regular or selecting a school that offers ${plan.program}.`,
+    });
+  }
+
   const offeredSet = new Set(school.offerings.map((o) => o.courseCode));
   let coreOnlySummaryAdded = false;
 

@@ -116,4 +116,18 @@ describe('School Offerings Engine & Data Integrity', () => {
     expect(isOfferedAtSchool('FIN-10', wahs)).toBe(false);
     expect(isOfferedAtSchool('FOODS-10', undefined)).toBe(true);
   });
+
+  it('warns when plan track (e.g. IB) is not offered at selected school (e.g. QEHS)', () => {
+    const plan = makePlan([{ courseCode: 'MATH-30-1', grade: 12, term: 'S1' }], {
+      board: 'CBE',
+      schoolId: 'cbe-queen-elizabeth',
+      program: 'IB',
+    });
+    const issues = checkSchoolOfferings(plan, SCHOOL_MAP, COURSE_MAP);
+    expect(
+      issues.some(
+        (i) => i.severity === 'warning' && i.id.includes('school-program-'),
+      ),
+    ).toBe(true);
+  });
 });

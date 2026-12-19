@@ -23,7 +23,7 @@ import {
   X,
 } from 'lucide-react';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { CatalogSidebar } from '@/components/planner/CatalogSidebar';
 import { CourseCard } from '@/components/planner/CourseCard';
 import { CourseInfoModal, ItemModal } from '@/components/planner/CourseModal';
@@ -153,6 +153,18 @@ export default function PlannerPage() {
     itemId?: string;
     courseCode: string;
   } | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileDrawerOpen(false);
+        setSelectedItemId(null);
+        setInfoCourse(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),

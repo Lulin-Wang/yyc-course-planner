@@ -69,7 +69,7 @@ export const zh = {
     noPlanDesc: '先花 1 分钟完成向导，系统会帮你自动生成起步方案。',
     goOnboarding: '前往新建向导',
     catalogTitle: '课程库',
-    searchPlaceholder: '搜索中文名或英文代码（如 Math 30-1）',
+    searchPlaceholder: '搜索课程名或代码（如 Math 30-1）',
     allAreas: '全部',
     addTo: '加入',
     addBtn: '加入',

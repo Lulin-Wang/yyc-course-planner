@@ -80,7 +80,7 @@ export function AppHeader() {
       </div>
 
       {/* Compact mobile nav */}
-      <nav className="flex md:hidden items-center gap-1 overflow-x-auto border-t border-slate-100 px-3 py-1.5">
+      <nav className="flex md:hidden flex-wrap items-center gap-1 border-t border-slate-100 px-3 py-1.5">
         {links.map((link) => {
           const active =
             link.href === '/' ? pathname === '/' : pathname.startsWith(link.href);
@@ -89,7 +89,7 @@ export function AppHeader() {
               key={link.href}
               href={link.href}
               className={clsx(
-                'shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition-colors',
+                'shrink-0 rounded-md px-2 py-1 text-[11px] font-medium transition-colors',
                 active
                   ? 'bg-[#FDF2F4] text-[#C8102E]'
                   : 'text-slate-600 hover:bg-slate-100',

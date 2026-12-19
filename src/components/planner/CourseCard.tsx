@@ -85,8 +85,8 @@ export function CourseCard({
           onClick={() => onSelect(item)}
           className="min-w-0 flex-1 text-left cursor-pointer"
         >
-          <div className="flex items-center justify-between gap-1">
-            <span className="font-mono text-[11px] font-bold text-slate-900 truncate">
+          <div className="flex items-center justify-between gap-1 flex-wrap">
+            <span className="font-mono text-[11px] font-bold text-slate-900 whitespace-nowrap">
               {course.code}
             </span>
             <div className="flex items-center gap-1 shrink-0">

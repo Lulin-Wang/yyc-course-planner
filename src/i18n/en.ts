@@ -71,7 +71,7 @@ export const en: Messages = {
     noPlanDesc: 'Run through the 1-minute wizard to create your starter 3-year plan.',
     goOnboarding: 'Start Wizard',
     catalogTitle: 'Course Catalog',
-    searchPlaceholder: 'Search course code or name (e.g. Math 30-1)',
+    searchPlaceholder: 'Search code or name (e.g. Math 30-1)',
     allAreas: 'All',
     addTo: 'Add to',
     addBtn: 'Add',
