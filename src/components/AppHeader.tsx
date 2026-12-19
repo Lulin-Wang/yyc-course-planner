@@ -15,6 +15,7 @@ export function AppHeader() {
     { href: '/planner', label: t.nav.planner },
     { href: '/schools', label: t.nav.schools },
     { href: '/programs', label: t.nav.programs },
+    { href: '/ib-ap', label: t.nav.ibAp },
     { href: '/compare', label: t.nav.compare },
   ];
 

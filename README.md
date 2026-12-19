@@ -20,6 +20,7 @@
     - **负荷分布**：各学期压力分与省考数量可视化。
 - **专业库（`/programs`）**：浏览全部 15 个大学/学院专业槽位要求、官方来源链接及核实状态。
 - **热门高中开课清单（`/schools`）**：首批收录 11 所 Calgary 热门高中（CBE 8 所 + CCSD 3 所）的官方项目标签、已核实选修清单与来源链接。选定学校后，排课画板支持「只看本校开设」筛选，并对本校未列出的线下选修给出黄色提醒（暑校 / 网课学期自动豁免）。
+- **IB / AP 对应与大学换学分指南（`/ib-ap`）**：系统化梳理 Alberta 30 级省考课、35 级 IB/AP 伴随课程，以及 UCalgary（`AP ≥ 4` / `IB HL ≥ 5` / Full Diploma 最高 30 学分）与 UAlberta（`AP ≥ 4` / `IB HL ≥ 6`）的换学分门槛和工科限制提醒，并在排课画板课程弹窗与目标专业面板实时展示。
 - **双方案对比（`/compare`）**：最多保存 5 套方案，可任选两套并排对比毕业状态、总学分与专业匹配矩阵。
 - **打印 / 导出 PDF（`/print`）**：专为打印优化的汇总页，自动根据当前方案问题生成「可以问学校 Counselor 的问题清单」，点击即可调用浏览器打印或另存为 PDF。
 
@@ -55,6 +56,7 @@ src/
 │   ├── approved.ts     # 30-level Approved Academic Courses / Approved Options 集合
 │   ├── rulesets.ts     # AB-DIPLOMA-CURRENT 与 AB-DIPLOMA-2028（草案占位）毕业规则集
 │   ├── schools.ts      # 11 所 Calgary 热门高中实际开课清单与官方溯源链接
+│   ├── ibApRules.ts    # Alberta 30 级 ↔ IB/AP 对应表与 UCalgary/UAlberta 换学分政策
 │   ├── programs.ts     # 15 个大学/学院目标专业槽位定义与官方溯源链接
 │   └── templates.ts    # 理工 / 商科 / 文科 / 空白 4 套起步模板（均已通过 CBE & CCSD 测试）
 ├── lib/
@@ -63,6 +65,7 @@ src/
 │       ├── order.ts        # 学期时序权重
 │       ├── prereq.ts       # 先修链、共修、重复、互斥分流与学区不符校验
 │       ├── offerings.ts    # 本校开课清单提醒（S1/S2 warning，Summer/Online 豁免）
+│       ├── ibAp.ts         # IB/AP 换学分潜力与工科限制提示引擎
 │       ├── graduation.ts   # 100 学分毕业规则与 CCSD 宗教课叠加（防重复计分）
 │       ├── load.ts         # 学期 Block、暑校、省考数量与压力分预警
 │       ├── matcher.ts      # 精确回溯槽位匹配 + 预估均分 + 先修链补课建议
@@ -121,6 +124,10 @@ src/
 | St. Mary's HS | CCSD | `partial` | `stmarys.cssd.ab.ca` | `stmarys.cssd.ab.ca` 主站及子页返回 HTTP 403（CloudFront 拦截，未绕过）；数据依据官方搜索索引整理，选修层级请向校方核实 |
 
 > 注：以上 `official` 选修课程仅收录官方来源出现过的项目；核心课标记为 `core-assumed`。每所学校 `needsVerification` 均为 `true`。
+
+### IB / AP 换学分政策来源（`lastVerified: 2026-12`）
+- **University of Calgary**：[UCalgary High School Transfer Credit](https://ucalgary.ca/future-students/undergraduate/transfer-credit/high-school)（`needsVerification: true`）
+- **University of Alberta**：[UAlberta AP & IB Students](https://www.ualberta.ca/en/admissions/how-to-apply/ap-and-ib-students/index.html)（`needsVerification: true`）
 
 ### 大学与学院专业（共 15 个）
 1. **University of Calgary — Schulich School of Engineering (`ucalgary-eng`)**  

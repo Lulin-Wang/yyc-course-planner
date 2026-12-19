@@ -21,6 +21,7 @@ export {
   getOfferingConfidence,
   isOfferedAtSchool,
 } from './offerings';
+export { evaluateIbApPotential, IB_AP_EQUIVALENCIES } from './ibAp';
 export { evaluateGraduation } from './graduation';
 export { evaluateLoad } from './load';
 export { matchProgram } from './matcher';

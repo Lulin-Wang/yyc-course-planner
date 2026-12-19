@@ -15,9 +15,11 @@ import {
   X,
 } from 'lucide-react';
 import { useState } from 'react';
-import { getCourse } from '@/data/courses';
+import Link from 'next/link';
+import { COURSE_MAP, getCourse } from '@/data/courses';
 import { PROGRAMS } from '@/data/programs';
 import { useT } from '@/i18n';
+import { evaluateIbApPotential } from '@/lib/engine';
 import type { Grade, Issue, PlanAnalysis, StudentPlan, Term } from '@/lib/types';
 
 export type InspectorTab = 'grad' | 'issues' | 'targets' | 'load';
@@ -266,6 +268,52 @@ export function InspectorPanel({
                 );
               })}
             </div>
+
+            {/* IB / AP Transfer Credit Potential */}
+            {(() => {
+              const ibAp = evaluateIbApPotential(plan, COURSE_MAP);
+              if (ibAp.eligibleCourses.length === 0 && plan.program !== 'IB' && plan.program !== 'AP') {
+                return null;
+              }
+              return (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">
+                      {t.planner.ibApBoxTitle}
+                    </span>
+                    <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-[#C8102E]">
+                      {plan.program}
+                    </span>
+                  </div>
+
+                  {(locale === 'zh' ? ibAp.advisoriesZh : ibAp.advisoriesEn).map((adv, idx) => (
+                    <p key={idx} className="text-[11px] leading-relaxed text-slate-600">
+                      {adv}
+                    </p>
+                  ))}
+
+                  {ibAp.eligibleCourses.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {ibAp.eligibleCourses.map((c) => (
+                        <span
+                          key={c.courseCode}
+                          className="rounded bg-white border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700"
+                        >
+                          {c.courseCode}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <Link
+                    href="/ib-ap"
+                    className="inline-block text-[11px] font-semibold text-[#C8102E] hover:underline pt-0.5"
+                  >
+                    {t.planner.ibApFullGuide}
+                  </Link>
+                </div>
+              );
+            })()}
           </>
         )}
 
@@ -506,6 +554,52 @@ export function InspectorPanel({
                 );
               })}
             </div>
+
+            {/* IB / AP Transfer Credit Potential */}
+            {(() => {
+              const ibAp = evaluateIbApPotential(plan, COURSE_MAP);
+              if (ibAp.eligibleCourses.length === 0 && plan.program !== 'IB' && plan.program !== 'AP') {
+                return null;
+              }
+              return (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">
+                      {t.planner.ibApBoxTitle}
+                    </span>
+                    <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-[#C8102E]">
+                      {plan.program}
+                    </span>
+                  </div>
+
+                  {(locale === 'zh' ? ibAp.advisoriesZh : ibAp.advisoriesEn).map((adv, idx) => (
+                    <p key={idx} className="text-[11px] leading-relaxed text-slate-600">
+                      {adv}
+                    </p>
+                  ))}
+
+                  {ibAp.eligibleCourses.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {ibAp.eligibleCourses.map((c) => (
+                        <span
+                          key={c.courseCode}
+                          className="rounded bg-white border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700"
+                        >
+                          {c.courseCode}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <Link
+                    href="/ib-ap"
+                    className="inline-block text-[11px] font-semibold text-[#C8102E] hover:underline pt-0.5"
+                  >
+                    {t.planner.ibApFullGuide}
+                  </Link>
+                </div>
+              );
+            })()}
           </>
         )}
 
@@ -573,6 +667,52 @@ export function InspectorPanel({
                   );
                 })}
             </div>
+
+            {/* IB / AP Transfer Credit Potential */}
+            {(() => {
+              const ibAp = evaluateIbApPotential(plan, COURSE_MAP);
+              if (ibAp.eligibleCourses.length === 0 && plan.program !== 'IB' && plan.program !== 'AP') {
+                return null;
+              }
+              return (
+                <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">
+                      {t.planner.ibApBoxTitle}
+                    </span>
+                    <span className="rounded bg-white border border-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-[#C8102E]">
+                      {plan.program}
+                    </span>
+                  </div>
+
+                  {(locale === 'zh' ? ibAp.advisoriesZh : ibAp.advisoriesEn).map((adv, idx) => (
+                    <p key={idx} className="text-[11px] leading-relaxed text-slate-600">
+                      {adv}
+                    </p>
+                  ))}
+
+                  {ibAp.eligibleCourses.length > 0 && (
+                    <div className="flex flex-wrap gap-1 pt-0.5">
+                      {ibAp.eligibleCourses.map((c) => (
+                        <span
+                          key={c.courseCode}
+                          className="rounded bg-white border border-slate-200 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-slate-700"
+                        >
+                          {c.courseCode}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
+                  <Link
+                    href="/ib-ap"
+                    className="inline-block text-[11px] font-semibold text-[#C8102E] hover:underline pt-0.5"
+                  >
+                    {t.planner.ibApFullGuide}
+                  </Link>
+                </div>
+              );
+            })()}
           </>
         )}
       </div>

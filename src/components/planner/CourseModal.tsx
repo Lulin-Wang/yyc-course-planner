@@ -4,6 +4,7 @@ import clsx from 'clsx';
 import { Trash2, X } from 'lucide-react';
 import { useState } from 'react';
 import { getCourse } from '@/data/courses';
+import { findEquivalencyForCourse } from '@/data/ibApRules';
 import { useT } from '@/i18n';
 import { GRADES, TERMS } from '@/lib/engine';
 import type { Course, Grade, Issue, PlanItem, Term } from '@/lib/types';
@@ -94,6 +95,28 @@ export function ItemModal({
             {course.tipZh}
           </div>
         )}
+
+        {(() => {
+          const eq = findEquivalencyForCourse(item.courseCode);
+          if (!eq) return null;
+          return (
+            <div className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-[11px] leading-relaxed text-slate-700 space-y-1">
+              <div className="font-bold text-slate-900">{t.planner.ibApEquivLabel}</div>
+              <div>
+                <strong>{t.planner.ibLabel}:</strong> {eq.ibEquiv}
+              </div>
+              <div>
+                <strong>{t.planner.apLabel}:</strong> {eq.apEquiv}
+              </div>
+              {(eq.companion35Zh || eq.companion35En) && (
+                <div className="text-slate-500">
+                  <strong>{t.planner.companion35Label}:</strong>{' '}
+                  {locale === 'zh' ? eq.companion35Zh : eq.companion35En}
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         {issues.length > 0 && (
           <div className="space-y-1">
